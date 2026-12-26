@@ -1,0 +1,26 @@
+[package]
+name = "heyu-daemon"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "heyu"
+path = "src/main.rs"
+
+[dependencies]
+clap.workspace = true
+heyu-audio = { path = "../audio" }
+heyu-brain = { path = "../brain" }
+heyu-core = { path = "../core" }
+heyu-web = { path = "../web" }
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true

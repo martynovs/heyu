@@ -1,0 +1,28 @@
+schema: spec-driven
+
+context: |
+  Target platform: native macOS (Apple Silicon) Rust daemon (`heyu`).
+  Canonical architecture and vocabulary live in DESIGN.md, GLOSSARY.md, and docs/adr/.
+  Use GLOSSARY.md terms and avoid banned synonyms; introduce any new domain term in GLOSSARY.md in the same change.
+  Hard invariants:
+  - Loopback-only HTTP boundary (`127.0.0.1` or `::1` only; reject non-loopback bind addresses).
+  - Raw microphone audio stays strictly in RAM and is never written to disk by default.
+  - Barge-in stops TTS and transitions to Listening without killing in-flight `agy` tool calls; only Explicit cancel terminates an in-flight `agy` process.
+  - Embedded web UI has zero Node/npm build dependencies.
+  - Gate tests must never touch real audio hardware or live AI backends (those belong in `e2e` modules).
+
+rules:
+  proposal:
+    - State what is out of scope and reference any relevant ADRs in docs/adr/.
+  specs:
+    - Use canonical domain terminology from GLOSSARY.md.
+  design:
+    - Respect crate boundaries (`heyu-core` has zero OS, audio, or network I/O).
+  tasks:
+    - Include verification against `just clippy`, `just gate`, and `just fmt`.
+
+operations:
+  apply:
+    guidance:
+      - Run `just clippy`, `just gate`, and `just fmt` (in that order) before finishing non-trivial changes.
+      - Keep `lib.rs` and `mod.rs` import-only and place all tests under `tests/` subdirectories.

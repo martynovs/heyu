@@ -1,0 +1,10 @@
+# Per-test time limits: 5 s soft (reported SLOW), 10 s hard (terminated after 2 periods).
+[profile.limits]
+slow-timeout = { period = "5s", terminate-after = 2 }
+
+# Real-hardware / live-API tests live in `e2e` modules and are excluded from default/gate runs.
+[profile.default]
+default-filter = "not test(/(^|::)e2e/)"
+
+[profile.e2e]
+default-filter = "test(/(^|::)e2e/)"

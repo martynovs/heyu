@@ -1,0 +1,7 @@
+[tools]
+rust = { version = "1.99.1", profile = "minimal", components = "clippy,rustfmt,llvm-tools-preview" }
+"cargo-nextest" = "latest"
+"aqua:taiki-e/cargo-llvm-cov" = "latest"
+"github:minikin/cargo-crap" = "0.9.0"
+just = "latest"
+jq = "latest"
